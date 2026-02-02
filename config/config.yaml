@@ -1,0 +1,39 @@
+# Brewery Data Pipeline Configuration
+
+api:
+  base_url: "https://api.openbrewerydb.org/v1/breweries"
+  per_page: 50
+  max_pages: 20
+  timeout: 30
+  retry_attempts: 3
+  retry_delay: 5
+
+storage:
+  local_path: "/tmp/brewery_data"
+  use_s3: false
+  bronze_bucket: "brewery-data-bronze"
+  silver_bucket: "brewery-data-silver"
+  gold_bucket: "brewery-data-gold"
+  partition_by: "state"
+
+data_quality:
+  required_columns:
+    - "id"
+    - "name"
+    - "brewery_type"
+    - "state"
+    - "country"
+  completeness_threshold: 80.0
+  uniqueness_threshold: 95.0
+
+aggregation:
+  group_by: ["state", "brewery_type"]
+  metrics:
+    count: "id"
+    sample_names: "name"
+    sample_cities: "city"
+
+alerting:
+  email_enabled: true
+  slack_enabled: false
+  slack_webhook: ""  # Set via environment variable

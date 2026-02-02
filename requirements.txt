@@ -1,0 +1,26 @@
+# Core
+apache-airflow[postgres,celery,redis,s3]==2.7.1
+pandas==2.0.3
+pyarrow==13.0.0
+requests==2.31.0
+
+# AWS S3 Support
+boto3==1.28.0
+s3fs==2023.6.0
+
+# Data Quality
+great-expectations==0.17.0
+
+# Testing
+pytest==7.4.0
+pytest-cov==4.1.0
+pytest-mock==3.11.1
+
+# Development
+black==23.7.0
+flake8==6.0.0
+pre-commit==3.3.3
+
+# Utilities
+python-dotenv==1.0.0
+PyYAML==6.0
